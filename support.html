@@ -12,7 +12,18 @@
     a { color: #286549 }
     h1 { font-size: clamp(29px, 6vw, 40px); line-height: 1.12; margin: 28px 0 12px }
     p { margin: 0 0 20px }
-    iframe { display: block; border: 0; width: 100%; max-width: 500px; height: 480px }
+    form {background:#fff; border:1px solid #dce3da; border-radius:16px; padding:20px}
+    label {display:block; margin-bottom:5px}
+    input, select, button {font:inherit; border:1px solid #bdc9bc; border-radius:10px; padding:10px 12px}
+    input, select {width:100%; background:white; color:#172a25}
+    button {cursor:pointer}
+    .amounts {display:flex; gap:8px; margin:0 0 16px}
+    .amounts button {flex:1; background:#fff; color:#172a25}
+    .amounts [aria-pressed=true] {border-color:#286549; background:#e8f2e7}
+    select {margin-bottom:18px}
+    .pay {width:100%; background:#21573e; color:white; border:0}
+    #amount {margin-bottom:16px}
+    [hidden] {display:none!important}
   </style>
 </head>
 <body>
@@ -20,9 +31,34 @@
     <a href="./">← К калькулятору</a>
     <h1>Поддержка калькулятора НФП&nbsp;2026</h1>
     <p>Ваш перевод пойдёт разработчику «Калькулятора НФП 2026» на обновление нормативов и проверку приложения на телефонах.</p>
-    <p>Нажмите «Перевести». ЮMoney откроет поле «Сколько», где можно ввести свою сумму от 2 до 15 000 ₽.</p>
-    <iframe title="Перевод через ЮMoney на развитие калькулятора НФП 2026" src="https://yoomoney.ru/quickpay/fundraise/widget?billNumber=1M0KT1M0JFD.261206" width="500" height="480"></iframe>
-    <p><a href="https://yoomoney.ru/fundraise/1M0KT1M0JFD.261206">Открыть сбор НФП 2026 в ЮMoney</a></p>
+    <form method="post" action="https://yoomoney.ru/quickpay/confirm">
+      <input type="hidden" name="receiver" value="410012044820164">
+      <input type="hidden" name="quickpay-form" value="button">
+      <input type="hidden" name="label" value="nfp-2026-support">
+      <div class="amounts" aria-label="Готовые суммы" hidden>
+        <button type="button" value="99" aria-pressed="true">99 ₽</button>
+        <button type="button" value="199" aria-pressed="false">199 ₽</button>
+        <button type="button" value="499" aria-pressed="false">499 ₽</button>
+      </div>
+      <label for="amount">Сумма, ₽</label>
+      <input id="amount" type="number" inputmode="decimal" name="sum" min="2" max="15000" step="0.01" value="99" required>
+      <label for="method">Способ перевода</label>
+      <select id="method" name="paymentType"><option value="AC">Банковская карта</option><option value="PC">Кошелёк ЮMoney</option></select>
+      <button class="pay" type="submit">Перейти к оплате в ЮMoney</button>
+    </form>
   </main>
+  <script>
+    const amount = document.getElementById('amount');
+    const presets = document.querySelector('.amounts');
+    const pay = document.querySelector('.pay');
+    function update() {
+      for (const button of presets.children) button.setAttribute('aria-pressed', Number(button.value) === amount.valueAsNumber);
+      pay.textContent = amount.validity.valid ? 'Перейти в ЮMoney · ' + amount.valueAsNumber.toLocaleString('ru-RU') + ' ₽' : 'Перейти к оплате в ЮMoney';
+    }
+    for (const button of presets.children) button.onclick = () => { amount.value = button.value; update(); };
+    amount.oninput = update;
+    presets.hidden = false;
+    update();
+  </script>
 </body>
 </html>
