@@ -3,24 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Поддержать Калькулятор НФП 2026</title>
-  <meta name="description" content="Добровольный перевод на развитие Калькулятора НФП 2026.">
-  <link rel="stylesheet" href="support.css">
-  <style>
-    * {box-sizing:border-box} body {margin:0;background:#f4f5ef;color:#172a25;font:17px/1.5 system-ui,sans-serif}
-    main {max-width:530px;margin:auto;padding:26px 18px} a {color:#245b42}
-    h1 {font-size:clamp(28px,6vw,36px);line-height:1.13;margin:24px 0 10px}
-    [data-nfp-support] {background:white;border:1px solid #dce3da;border-radius:16px;padding:20px}
-  </style>
+  <title>Поддержать НФП 2026</title>
+  <meta name="description" content="Добровольная поддержка Калькулятора НФП 2026.">
+  <link rel="stylesheet" href="support.css?v=2">
+  <script defer src="vendor/qrcode-1.4.4.js"></script>
+  <script defer src="support.js?v=2"></script>
 </head>
-<body>
+<body class="support-page">
   <main>
-    <a href="./try.html">← К калькулятору</a>
-    <h1>Поддержать Калькулятор НФП 2026</h1>
-    <p>Ваш перевод помогает обновлять нормативы и проверять калькулятор на телефонах.</p>
-    <div data-nfp-support data-checkout><a href="https://yoomoney.ru/fundraise/1M0KT1M0JFD.261206">Открыть сбор в ЮMoney</a></div>
+    <a class="support-back" href="./">← К НФП 2026</a>
+    <h1><span class="support-heart" aria-hidden="true">♥</span> Поддержать НФП 2026</h1>
+    <p>На обновление нормативов и развитие калькулятора. Сумму выбираете вы.</p>
+    <section class="support-card" aria-label="Способы поддержки">
+      <div class="support-options" role="tablist" aria-label="Способ перевода" hidden></div>
+      <div id="support-panel" role="tabpanel">
+        <p>Загружаем способы перевода…</p>
+        <noscript><a href="https://yoomoney.ru/fundraise/1M0KT1M0JFD.261206">Открыть сбор НФП в ЮMoney</a></noscript>
+      </div>
+    </section>
   </main>
-  <script src="vendor/qrcode-1.4.4.js"></script>
-  <script src="support.js"></script>
+
+  <template id="support-yoomoney">
+    <form class="support-form" method="post" action="https://yoomoney.ru/quickpay/confirm">
+      <input type="hidden" name="receiver" value="410012044820164">
+      <input type="hidden" name="quickpay-form" value="button">
+      <input type="hidden" name="label" value="nfp-2026-support">
+      <input type="hidden" name="paymentType" value="PC">
+      <input type="hidden" name="sum" value="99">
+      <label for="support-amount">Сумма поддержки, ₽</label>
+      <div class="support-presets" aria-label="Готовые суммы">
+        <button type="button" value="99">99 ₽</button>
+        <button type="button" value="399">399 ₽</button>
+        <button type="button" value="599">599 ₽</button>
+      </div>
+      <input id="support-amount" type="text" inputmode="decimal" maxlength="8" value="99" required aria-describedby="support-amount-error">
+      <span id="support-amount-error" class="support-error" role="status"></span>
+      <button class="support-primary" type="submit">Перейти в ЮMoney</button>
+      <details class="support-details">
+        <summary>QR-код для оплаты в ЮMoney</summary>
+        <div class="support-qr"></div>
+      </details>
+    </form>
+  </template>
 </body>
 </html>
